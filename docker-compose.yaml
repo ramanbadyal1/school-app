@@ -1,0 +1,57 @@
+services:
+  employeeservice:
+    build: ./employeeservice
+    ports:
+      - "5003:5003"
+    depends_on:
+      - mongo
+    environment:
+      MONGODB_URI: mongodb://myUser:myPassword@mongo:27017/kindergarten?authSource=admin
+      DATABASE_NAME: kindergarten
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - employeeservice
+      - studentservice
+      - teacherservice
+    environment:
+      MONGODB_URI: mongodb://myUser:myPassword@mongo:27017/kindergarten?authSource=admin
+      DATABASE_NAME: kindergarten
+
+  studentservice:
+    build: ./studentservice
+    ports:
+      - "5001:5001"
+    depends_on:
+      - mongo
+    environment:
+      MONGODB_URI: mongodb://myUser:myPassword@mongo:27017/kindergarten?authSource=admin
+      DATABASE_NAME: kindergarten
+
+  teacherservice:
+    build: ./teacherservice
+    ports:
+      - "5002:5002"
+    depends_on:
+      - mongo
+    environment:
+      MONGODB_URI: mongodb://myUser:myPassword@mongo:27017/kindergarten?authSource=admin
+      DATABASE_NAME: kindergarten
+  mongo:
+    image: mongo
+    container_name: mongo
+    restart: always
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: myUser
+      MONGO_INITDB_ROOT_PASSWORD: myPassword
+      MONGO_INITDB_DATABASE: "kindergarten"
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
