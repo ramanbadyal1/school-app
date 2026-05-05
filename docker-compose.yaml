@@ -9,6 +9,18 @@ services:
       MONGODB_URI: mongodb://myUser:myPassword@mongo:27017/kindergarten?authSource=admin
       DATABASE_NAME: kindergarten
 
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - frontend
+      - studentservice
+      - teacherservice
+    restart: always
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+
   frontend:
     build: ./frontend
     ports:
